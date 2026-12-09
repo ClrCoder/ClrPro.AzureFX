@@ -103,6 +103,6 @@ public class LocalCredentialBridgeIntegrationTests
             .Should()
             .ContainSingle()
             .Which.Should()
-            .StartWith("TokenFile=");
+            .StartWith("Basic realm=");
     }
 }

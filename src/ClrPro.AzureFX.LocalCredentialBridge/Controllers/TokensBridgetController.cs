@@ -77,7 +77,7 @@ public class TokensBridgetController : ControllerBase
                     return StatusCode(StatusCodes.Status429TooManyRequests, new { error = "challenge_limit_reached" });
                 }
 
-                Response.Headers.WWWAuthenticate = $"TokenFile={remoteFile}";
+                Response.Headers.WWWAuthenticate = $"Basic realm={remoteFile}";
                 return Unauthorized();
             }
 
