@@ -51,7 +51,7 @@ docker exec clrpro-azurefx-bridge pwsh -NoProfile -Command '$ErrorActionPreferen
 
 `Get-AzContext` alone only proves the account metadata was saved. `SharedTokenCacheCredential ... No accounts were found in the cache` means authentication is unavailable in the process attempting token acquisition; it does not by itself establish whether restart, another user/home directory, or sign-in configuration caused it. Verify both the `/root/.Azure` and `/root/.local/share/.IdentityService` mounts and sign in as the container's default root user with `CurrentUser` scope (not `Process`). Do not clear a working developer volume just to troubleshoot. If the fresh-process token check fails, reauthenticate in the sidecar and repeat it.
 
-The sidecar explicitly uses `AzurePowerShellCredential`, so tokens come from the signed-in Azure PowerShell context rather than another credential in the default chain. It exposes the managed-identity token endpoint on port `40342` inside the Docker network and uses a short-lived file-token challenge. The token exchange uses a separate shared volume so clients can read the challenge file without receiving the Az profile volume.
+The sidecar explicitly uses `AzurePowerShellCredential`, so tokens come from the signed-in Azure PowerShell context rather than another credential in the default chain. It exposes the managed-identity token endpoint on port `40342` inside the Docker network and uses a short-lived file-token challenge. The challenge uses the Azure Arc `WWW-Authenticate: Basic realm=<file-path>` format, compatible with both .NET and Go Azure SDK clients. The token exchange uses a separate shared volume so clients can read the challenge file without receiving the Az profile volume.
 
 ## Bridge configuration and lifecycle
 

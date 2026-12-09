@@ -308,8 +308,8 @@ public class BridgeProtocolTests
         using var response = await client.GetAsync(TokenUrl).ConfigureAwait(false);
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         var header = Assert.Single(response.Headers.GetValues("WWW-Authenticate"));
-        Assert.StartsWith("TokenFile=", header, StringComparison.Ordinal);
-        var path = header["TokenFile=".Length..];
+        Assert.StartsWith("Basic realm=", header, StringComparison.Ordinal);
+        var path = header["Basic realm=".Length..];
         Assert.EndsWith(".key", path, StringComparison.Ordinal);
         return (path, await File.ReadAllTextAsync(path).ConfigureAwait(false));
     }
